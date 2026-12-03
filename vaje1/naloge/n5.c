@@ -1,4 +1,5 @@
 /*
+* NALOGA:
 * Napiši program, ki n-krat prešteje do
 * vrednosti spremenljivke k.
 * Primer izvajanja:
