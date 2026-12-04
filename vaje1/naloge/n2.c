@@ -12,3 +12,21 @@
 	za svojo veliko različico ('A' = 65, 'a' = 97, 97 - 65 = 32).
 	Opomba: uporabi >= in <=, da so vključeni tudi 'A', 'Z', 'a' in 'z'.
 */
+#include <stdio.h>
+
+int main(void) {
+    char letter;
+
+    printf("Prosim, vnesite črko: ");
+    scanf(" %c", &letter);
+
+    if (letter >= 'a' && letter <= 'z') {
+        letter -= 32;
+    } else if (letter >= 'A' && letter <= 'Z') {
+        letter += 32;
+    }
+
+    printf("Pretvorjena črka je: %c.\n", letter);
+
+    return 0;
+}
