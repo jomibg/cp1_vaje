@@ -39,8 +39,31 @@ OBVEZNO:
 
 PRIMER IZPISA 1:
 ----------------------------------------
-./a.out Danes je lepo vreme
+./n3 Danes je lepo vreme
 Število argumentov: 5
 Dolžina celotnega stringa: 19
 Izpis stringa: Danes je lepo vreme
 ========================================*/
+#include <stdio.h>
+#include <string.h>
+
+int main(int argc, char *argv[]){
+   int length = 0;
+
+   for (int i = 0; i < argc; i++){
+      length = length + strlen(argv[i]);
+   }
+
+   char cat[length + argc - 1];
+
+   strcpy(cat, argv[1]);
+
+   for (int i=2; i < argc; i++){
+      strcat(cat, " ");
+      strcat(cat, argv[i]);
+   }
+
+   printf("Število argumentov je %d\n", argc);
+   printf("Dolžina celotnega stringa: %d\n", length);
+   printf("Izpis stringa: %s\n", cat);
+}

@@ -29,3 +29,56 @@ Concatenated string: Danes je lepo vreme
 
 ==================================================
 */
+#include <stdio.h>
+const int diff = (int) 'a' - 'A';
+
+char to_lower(char c){
+       if (c >= 'A' && c <= 'Z'){
+              return c + diff;
+       }
+       return c;
+}
+
+void copy_string(char from[], char to[]){
+       int i = 0;
+       while(from[i] != '\0'){
+              to[i] = to_lower(from[i]);
+              i++;
+       }
+       to[i] = '\0';
+}
+
+void concat_string(char str1[], char str2[], char cat[]){
+       int i = 0;
+       while(str1[i] != '\0'){
+              cat[i] = str1[i];
+              i++; 
+       }
+       int j = 0;
+       while(str2[j] != '\0'){
+              cat[i+j] = str2[j];
+              j++;
+       }
+       cat[i+j] = '\0';
+}
+
+int main(){
+       char str1[] = "Danes je ";
+       char str2[] = "lepo vreme";
+
+       int length1 = (int) sizeof(str1);
+       int length2 = (int) sizeof(str2);
+       int length_cat = length1 + length2;
+       
+       char str1_copy[length1];
+       char cat_string[length_cat];
+       
+
+       copy_string(str1, str1_copy);
+       printf("%s\n", str1_copy);
+
+       concat_string(str1, str2, cat_string);
+       printf("%s\n", cat_string);
+
+       return 0;
+}

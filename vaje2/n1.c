@@ -25,3 +25,36 @@
 	Vpiši število: 8
 	[ 8 20 3 1 6 ]
 */
+#include <stdio.h>
+
+int get_input(){
+	int n;
+	scanf("%d", &n);
+	return n;
+} 
+
+void print_reverse(int numbers[], int len){
+	printf("[ ");
+	for (int i = len - 1; i >= 0; i--)
+	{
+		printf("%d ", numbers[i]);
+	}
+	printf("]\n");
+}
+
+int main(){
+	int n;
+	printf("Vnesite dolžino polja: ");
+	scanf("%d", &n);
+	int arr[n];
+
+	for (int i = 0; i < n; ++i)
+	{	
+		printf("Vnesite %dti element: ", i);
+		scanf("%d", &arr[i]);
+	}
+
+	print_reverse(arr, n);
+	return 0;
+
+}
