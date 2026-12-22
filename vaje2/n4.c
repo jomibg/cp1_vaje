@@ -28,6 +28,7 @@ Skalarni produkt: 11.0
 */
 #include <stdio.h>
 
+
 void add_vectors(double v1[2], double v2[2], double res[2]){
     res[0] = v1[0] + v2[0];
     res[1] = v1[1] + v2[1];
@@ -60,4 +61,3 @@ int main(){
     printf("Razlika: [%.2lf %.2lf]\n", res_sub[0], res_sub[1]);
     printf("Skalarni: %.2lf\n", sp);
     return 0;
-}
