@@ -21,3 +21,53 @@ p
 c
 Stevila (1): 42
 ========================================*/
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(){
+   int len = 1;
+   int count = 0;
+
+   int *arr = malloc(len*sizeof(int));
+   if (arr == NULL){
+      printf("Napaka\n");
+      return 1;
+   }
+
+   char z;
+   printf("Vnesite znak z: \n");
+   while(scanf(" %c", &z) == 1){
+     if (z == 'p'){
+      if (len == count){
+         int new_len = len*2;
+         int* new_arr = realloc(arr, new_len*sizeof(int));
+         if (new_arr == NULL){
+            printf("Napaka \n");
+            free(arr);
+            return 1;
+         }
+         arr = new_arr;
+         len = new_len;
+      }
+      arr[count] = rand() % 100;
+      count++;
+     } 
+    else if (z == 'c'){
+      printf("Vnesena števila: \n");
+      for(int i =0; i < count; i++){
+         printf(" %d", arr[i]);
+         }
+      printf("\n");
+      break;
+      }
+      else{
+         printf("Napačen vnos\n");
+         free(arr);
+         return 1;
+      }
+   }
+
+   free(arr);
+   arr = NULL;
+   return 0;
+}
