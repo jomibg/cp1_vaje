@@ -16,3 +16,25 @@ PRIMER IZPISA:
 Simulated 2x3 Array:
 Value at index [1][2] (offset 5): 15
 ========================================*/
+#include <stdio.h>
+#include <stdlib.h>
+
+const int ROWS = 2;
+const int COLS = 3;
+
+int main(){
+	int *mat = malloc(ROWS*COLS*sizeof(int));
+	printf("mat = %p \n", mat);
+	for (int i = 0; i < ROWS*COLS; ++i)
+	{
+		*(mat + i) = i + 10;
+	}
+
+	int row = 1;
+	int col = 2;
+	int j = row * COLS + col;
+
+	int value = mat[j];
+
+	printf("Value at index [1][2]: %d\n", value);
+}
