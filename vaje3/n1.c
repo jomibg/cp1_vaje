@@ -62,3 +62,44 @@ Vnesi število 3: 19
 Vnesi število 4: 4
 32 5 19 4
 ========================================*/
+#include <stdio.h> 
+#include <stdlib.h>
+const int LEN = 10;
+
+// int b = 10;
+// int *a;
+// a = &b;
+// a --> 10381923891283918
+// *a  
+
+void print_array(int *a){
+
+   for (int i = 0; i < LEN; i++)
+   {  
+      // printf("%d", arr[i]);
+      printf("%d ", *(a + i));
+   }
+   printf("\n");
+}
+
+
+int get_input(int i){
+   printf("Vnesite %dto število: ", i);
+   int n;
+   scanf("%d", &n);
+   return n;
+}
+
+int main(int argc, char const *argv[])
+{
+   int arr[LEN];
+   // sizeof(arr)/sizeof(arr[0])
+   for (int i = 0; i < LEN; ++i)
+   {
+      // arr[i] = scanf("%d", &arr[i]);
+      *(arr + i) = get_input(i);
+   }
+   print_array(arr);
+   return 0;
+}
+
